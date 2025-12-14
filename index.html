@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Youtube clone</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Gulzar&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles/general.css" />
+    <link rel="stylesheet" href="styles/header.css" />
+    <link rel="stylesheet" href="styles/sidebar.css" />
+    <link rel="stylesheet" href="styles/video.css" />
+
+    <script src="https://kit.fontawesome.com/958d264325.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="right-section">
+            <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"
+                focusable="false" aria-hidden="true"
+                style="pointer-events: none; display: inherit; width: 100%; height: 100%">
+                <path
+                    d="M20 5H4a1 1 0 000 2h16a1 1 0 100-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Z">
+                </path>
+            </svg>
+
+            <svg class="youtube-logo" xmlns="http://www.w3.org/2000/svg" width="93" height="20" viewBox="0 0 93 20"
+                focusable="false" aria-hidden="true"
+                style="pointer-events: none; display: inherit; width: 100%; height: 100%">
+                <g>
+                    <path
+                        d="M14.4848 20C14.4848 20 23.5695 20 25.8229 19.4C27.0917 19.06 28.0459 18.08 28.3808 16.87C29 14.65 29 9.98 29 9.98C29 9.98 29 5.34 28.3808 3.14C28.0459 1.9 27.0917 0.94 25.8229 0.61C23.5695 0 14.4848 0 14.4848 0C14.4848 0 5.42037 0 3.17711 0.61C1.9286 0.94 0.954148 1.9 0.59888 3.14C0 5.34 0 9.98 0 9.98C0 9.98 0 14.65 0.59888 16.87C0.954148 18.08 1.9286 19.06 3.17711 19.4C5.42037 20 14.4848 20 14.4848 20Z"
+                        fill="#FF0033"></path>
+                    <path d="M19 10L11.5 5.75V14.25L19 10Z" fill="white"></path>
+                </g>
+            </svg>
+        </div>
+
+        <div class="middle-section">
+            <input type="text" placeholder="Search ..." class="search-bar" />
+            <button class="search-btn" type="button">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <div class="tooltip">Search</div>
+            </button>
+            <button class="mic-icon" type="button">
+                <i class="fa-solid fa-microphone"></i>
+                <div class="tooltip">Search with your voice</div>
+            </button>
+        </div>
+
+        <div class="left-section">
+            <div class="tooltip-container">
+                <svg class="video-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path
+                        d="M128 128C92.7 128 64 156.7 64 192L64 448C64 483.3 92.7 512 128 512L384 512C419.3 512 448 483.3 448 448L448 192C448 156.7 419.3 128 384 128L128 128zM496 400L569.5 458.8C573.7 462.2 578.9 464 584.3 464C597.4 464 608 453.4 608 440.3L608 199.7C608 186.6 597.4 176 584.3 176C578.9 176 573.7 177.8 569.5 181.2L496 240L496 400z" />
+                </svg>
+                <div class="tooltip">Video</div>
+            </div>
+
+            <div class="tooltip-container">
+                <svg class="app-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path
+                        d="M317.8 278.9L284.6 296.2C275.2 276.6 259.4 276.3 257.1 276.3C235 276.3 223.9 290.9 223.9 320.1C223.9 343.7 233.1 363.9 257.1 363.9C271.6 363.9 281.7 356.8 287.7 342.6L318.3 358.1C312.1 369.6 292.6 397.1 253.2 397.1C230.6 397.1 179.2 386.8 179.2 320.1C179.2 261.4 222.2 243 251.8 243C282.5 243 304.5 254.9 317.8 278.9zM460.8 278.9L428 296.2C418.5 276.4 402.3 276.3 400.1 276.3C378 276.3 366.9 290.9 366.9 320.1C366.9 343.6 376.1 363.9 400.1 363.9C414.5 363.9 424.7 356.8 430.6 342.6L461.6 358.1C459.5 361.9 440.2 397.1 396.5 397.1C373.8 397.1 322.5 387.2 322.5 320.1C322.5 261.4 365.5 243 395.1 243C425.8 243 447.7 254.9 460.7 278.9zM319.6 72C176.7 72 72 187.1 72 320.1C72 458.5 185.6 568.1 319.6 568.1C449.5 568.1 568 467.2 568 320.1C568 182.2 461.4 72 319.6 72zM320.5 522.8C208 522.8 116.8 429.8 116.8 320C116.8 214.6 202.2 116.7 320.5 116.7C433 116.7 523.3 206.2 523.3 320C523.3 441.7 423.6 522.8 320.5 522.8z" />
+                </svg>
+                <div class="tooltip">CC</div>
+            </div>
+
+            <div class="notification-container">
+                <svg class="bell-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path
+                        d="M320 64C306.7 64 296 74.7 296 88L296 97.7C214.6 109.3 152 179.4 152 264L152 278.5C152 316.2 142 353.2 123 385.8L101.1 423.2C97.8 429 96 435.5 96 442.2C96 463.1 112.9 480 133.8 480L506.2 480C527.1 480 544 463.1 544 442.2C544 435.5 542.2 428.9 538.9 423.2L517 385.7C498 353.1 488 316.1 488 278.4L488 263.9C488 179.3 425.4 109.2 344 97.6L344 87.9C344 74.6 333.3 63.9 320 63.9zM252.1 528C262 556 288.7 576 320 576C351.3 576 378 556 387.9 528L252.1 528z" />
+                </svg>
+                <div class="tooltip">Notifications</div>
+                <div class="notification-count">8</div>
+            </div>
+
+            <div class="tooltip-container">
+                <svg class="channel-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path
+                        d="M96 96C60.7 96 32 124.7 32 160L32 480C32 515.3 60.7 544 96 544L544 544C579.3 544 608 515.3 608 480L608 160C608 124.7 579.3 96 544 96L96 96z" />
+                </svg>
+                <div class="tooltip">Profile</div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sidebar-container">
+        <div class="sidebar-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                    d="m11.485 2.143-8 4.8-2 1.2a1 1 0 001.03 1.714L3 9.567V20a2 2 0 002 2h5v-8h4v8h5a2 2 0 002-2V9.567l.485.29a1 1 0 001.03-1.714l-2-1.2-8-4.8a1 1 0 00-1.03 0Z">
+                </path>
+            </svg>
+            <div>Home</div>
+        </div>
+
+        <div class="sidebar-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                    d="m13.467 1.19-8 4.7a5 5 0 00-.255 8.46 5 5 0 005.32 8.462l8-4.7a5 5 0 00.258-8.462 5 5 0 001.641-6.464l-.12-.217a5 5 0 00-6.844-1.78m5.12 2.79a2.999 2.999 0 01-1.067 4.107l-1.327.78a1 1 0 00.096 1.775l.943.423a3 3 0 01.288 5.323l-8 4.7a3 3 0 01-3.039-5.173l1.327-.78a1 1 0 00-.097-1.775l-.942-.423a3 3 0 01-.288-5.323l8-4.7a3 3 0 014.106 1.066ZM15 12l-5-3v6l5-3Z">
+                </path>
+            </svg>
+            <div>Shorts</div>
+        </div>
+
+        <div class="sidebar-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                    d="M18 1H6a2 2 0 00-2 2h16a2 2 0 00-2-2Zm3 4H3a2 2 0 00-2 2v13a2 2 0 002 2h18a2 2 0 002-2V7a2 2 0 00-2-2ZM3 20V7h18v13H3Zm13-6.5L10 10v7l6-3.5Z">
+                </path>
+            </svg>
+            <div>Subscriptions</div>
+        </div>
+
+        <div class="sidebar-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                    d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm0 2a9 9 0 016.447 15.276 7 7 0 00-12.895 0A9 9 0 0112 3Zm0 2a4 4 0 100 8 4 4 0 000-8Zm0 2a2 2 0 110 4 2 2 0 010-4Zm-.1 9.001L11.899 16a5 5 0 014.904 3.61A8.96 8.96 0 0112 21a8.96 8.96 0 01-4.804-1.391 5 5 0 014.704-3.608Z">
+                </path>
+            </svg>
+            <div>You</div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="video-grid">
+            <!-- 1 -->
+            <div class="video-preview">
+                <div class="tumbnail-container">
+                    <img class="thumbnail" src="assets/thumbnails/thumbnail-1.webp" alt="Video thumbnail" />
+                    <div class="video-time">10:30</div>
+                </div>
+
+                <div class="video-pic-info">
+                    <div class="channel-pic">
+                        <img src="assets/channels/channele1_profile.jpg" class="channel-image" alt="Channel avatar" />
+                    </div>
+
+                    <div class="video-info">
+                        <p class="video-title">How to Get Whatever <strong>You Want</strong></p>
+                        <p class="video-auther">GrindBuddy Hylo</p>
+                        <p class="video-stats">7.2M views &#183; 7 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="video-preview">
+                <div class="tumbnail-container">
+                    <img class="thumbnail" src="assets/thumbnails/img2.avif" alt="Video thumbnail" />
+                    <div class="video-time">8:40</div>
+                </div>
+
+                <div class="video-pic-info">
+                    <div class="channel-pic">
+                        <img src="assets/channels/channels4_profile.jpg" class="channel-image" alt="Channel avatar" />
+                    </div>
+
+                    <div class="video-info">
+                        <p class="video-title">
+                            10 Habits That Will <strong>COMPLETELY Change Your Life</strong> in 2025 🚀 (Do These
+                            Daily!)
+                        </p>
+                        <p class="video-auther">Time For Growth</p>
+                        <p class="video-stats">233K views &#183; 3 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="video-preview">
+                <div class="tumbnail-container">
+                    <img class="thumbnail" src="assets/thumbnails/hq720%20(2).avif" alt="Video thumbnail" />
+                    <div class="video-time">10:30</div>
+                </div>
+
+                <div class="video-pic-info">
+                    <div class="channel-pic">
+                        <img src="assets/channels/channele1_profile.jpg" class="channel-image" alt="Channel avatar" />
+                    </div>
+
+                    <div class="video-info">
+                        <p class="video-title">How to Get Whatever <strong>You Want</strong></p>
+                        <p class="video-auther">GrindBuddy Hylo</p>
+                        <p class="video-stats">7.2M views &#183; 7 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="video-preview">
+                <div class="tumbnail-container">
+                    <img class="thumbnail" src="assets/thumbnails/thumbnail-3.avif" alt="Video thumbnail" />
+                    <div class="video-time">83:20</div>
+                </div>
+
+                <div class="video-pic-info">
+                    <div class="channel-pic">
+                        <img src="assets/channels/channels4_profile.jpg" class="channel-image" alt="Channel avatar" />
+                    </div>
+
+                    <div class="video-info">
+                        <p class="video-title">
+                            10 Habits That Will <strong>COMPLETELY Change Your Life</strong> in 2025 🚀 (Do These
+                            Daily!)
+                        </p>
+                        <p class="video-auther">Time For Growth</p>
+                        <p class="video-stats">233K views &#183; 3 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="video-preview">
+                <div class="tumbnail-container">
+                    <img class="thumbnail" src="assets/thumbnails/thumbnail-4.avif" alt="Video thumbnail" />
+                    <div class="video-time">40:20</div>
+                </div>
+
+                <div class="video-pic-info">
+                    <div class="channel-pic">
+                        <img src="assets/channels/channele1_profile.jpg" class="channel-image" alt="Channel avatar" />
+                    </div>
+
+                    <div class="video-info">
+                        <p class="video-title">How to Get Whatever <strong>You Want</strong></p>
+                        <p class="video-auther">GrindBuddy Hylo</p>
+                        <p class="video-stats">7.2M views &#183; 7 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="video-preview">
+                <div class="tumbnail-container">
+                    <img class="thumbnail" src="assets/thumbnails/thumbnail-6.avif" alt="Video thumbnail" />
+                    <div class="video-time">15:15</div>
+                </div>
+
+                <div class="video-pic-info">
+                    <div class="channel-pic">
+                        <img src="assets/channels/channels4_profile.jpg" class="channel-image" alt="Channel avatar" />
+                    </div>
+
+                    <div class="video-info">
+                        <p class="video-title">Hi <strong>COMPLETELY</strong> Wotrhy</p>
+                        <p class="video-auther">Mio bio</p>
+                        <p class="video-stats">583K views &#183; 10 months ago</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
